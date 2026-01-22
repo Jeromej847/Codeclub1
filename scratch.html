@@ -1,0 +1,110 @@
+<!-- scratch.html (UPDATED: removed left navigation box, content now full width) -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dundalk Code Club | Scratch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { background:#00e8ff; }
+      .frame{background:#b7ff1f;border:6px dotted #e11d48;border-radius:14px;}
+      .heroPanel{background:#18e7ff;border:2px solid #0f172a;border-radius:18px;}
+      .navBtn{background:#e5e7eb;border:1px solid #9ca3af;border-radius:8px;padding:4px 10px;font-size:12px;line-height:1;}
+      .navBtn:hover{background:#d1d5db;}
+      .cardShell{border-radius:18px;border:2px solid rgba(15,23,42,.35);box-shadow:0 10px 0 rgba(15,23,42,.15);}
+      .cardImg{background:rgba(255,255,255,.35);border-radius:14px;border:2px solid rgba(15,23,42,.25);overflow:hidden;}
+      .cardOrange{background:#f59e0b;}
+      .cardBlue{background:#bfdbfe;}
+      .cardGreen{background:#a7f3d0;}
+    </style>
+  </head>
+
+  <body class="min-h-screen">
+    <main class="mx-auto max-w-5xl p-4">
+      <div class="frame p-4 md:p-6">
+        <header class="flex items-center justify-between gap-3">
+          <img src="img/logo.png" alt="Dundalk Code Club logo" class="h-10 w-10 object-contain" />
+
+          <button id="menuBtn" class="md:hidden navBtn" aria-expanded="false" aria-controls="mobileMenu">
+            ☰ Menu
+          </button>
+
+          <nav class="hidden md:flex items-center gap-2">
+            <a class="navBtn" href="index.html">Home</a>
+            <a class="navBtn" href="scratch.html">Scratch</a>
+            <a class="navBtn" href="python.html">Python</a>
+            <a class="navBtn" href="web.html">Web</a>
+          </nav>
+        </header>
+
+        <nav id="mobileMenu" class="md:hidden hidden mt-3">
+          <div class="flex flex-col gap-2">
+            <a class="navBtn w-fit" href="index.html">Home</a>
+            <a class="navBtn w-fit" href="scratch.html">Scratch</a>
+            <a class="navBtn w-fit" href="python.html">Python</a>
+            <a class="navBtn w-fit" href="web.html">Web</a>
+          </div>
+        </nav>
+
+        <div class="mt-4 grid gap-4 lg:grid-cols-12">
+          <section class="lg:col-span-12">
+            <section class="heroPanel p-5 md:p-6">
+              <h1 class="text-xl md:text-2xl font-extrabold text-slate-900">Scratch</h1>
+              <p class="mt-2 text-slate-900/90 text-sm md:text-base">
+                Begin your adventure in digital making, by learning to code animations, stories, and games in Scratch.
+              </p>
+            </section>
+
+            <section class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <article class="cardShell cardOrange p-4">
+                <div class="cardImg">
+                  <img src="img/scratch-intro.webp" alt="Introduction to Scratch" class="h-32 w-full object-cover" />
+                </div>
+                <h2 class="mt-3 font-extrabold text-slate-900">Introduction to Scratch</h2>
+                <p class="mt-1 text-sm text-slate-900/90">
+                  Learn sprites, scripts, and loops in this introduction to coding in Scratch.
+                </p>
+              </article>
+
+              <article class="cardShell cardBlue p-4">
+                <div class="cardImg">
+                  <img src="img/more-scratch.webp" alt="More Scratch" class="h-32 w-full object-cover" />
+                </div>
+                <h2 class="mt-3 font-extrabold text-slate-900">More Scratch</h2>
+                <p class="mt-1 text-sm text-slate-900/90">
+                  Use broadcasts, decisions, and variables to build more interactive projects.
+                </p>
+              </article>
+
+              <article class="cardShell cardGreen p-4">
+                <div class="cardImg">
+                  <img src="img/further-scratch.webp" alt="Further Scratch" class="h-32 w-full object-cover" />
+                </div>
+                <h2 class="mt-3 font-extrabold text-slate-900">Further Scratch</h2>
+                <p class="mt-1 text-sm text-slate-900/90">
+                  Explore Boolean logic, functions, clones, and more advanced Scratch concepts.
+                </p>
+              </article>
+            </section>
+          </section>
+        </div>
+
+        <footer class="mt-5 text-xs text-slate-900/80">Dublin Road, Dundalk</footer>
+      </div>
+    </main>
+
+    <script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!expanded));
+  });
+}
+    </script>
+  </body>
+</html>
